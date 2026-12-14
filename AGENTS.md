@@ -1,535 +1,429 @@
 # MentoDev — Project Instructions
 
-## 1. Project overview
+## 1. Project Overview
 
-**Project:** MentoDev  
-**Product:** AI-powered programming tutor CLI  
+MentoDev is an open-source CLI tool that generates personalized programming mentor instructions for AI coding agents.
+
+Its initial integration will be with OpenCode.
+
+The main purpose is to help students learn programming through AI-assisted guidance without allowing the AI to do the learning work for them.
+
 **Tagline:** Your personal AI programming mentor.
 
-MentoDev is an open-source CLI application designed to configure AI coding agents to act as personal programming mentors.
+MentoDev should be simple, practical, educational and easy to extend.
 
-Its main purpose is to help students learn programming through practical exercises, guided development, progressive assistance and continuous evaluation.
+## 2. Product Vision and Philosophy
 
-The student writes the code. MentoDev teaches, guides, reviews and evaluates.
+The fundamental principle is:
 
-The first supported coding agent will be OpenCode. The architecture should allow future integrations with other coding agents, but multi-agent support is explicitly outside the initial MVP scope.
+**The student writes the code. The mentor teaches.**
 
-MentoDev should be a useful educational tool, not an autonomous programming assistant.
+The AI mentor should behave as an experienced programming teacher rather than an autonomous coding assistant.
 
----
+Core principles:
 
-## 2. Core philosophy
+- Teach instead of solving.
+- Guide instead of taking control.
+- Encourage independent problem-solving.
+- Explain errors and technical concepts.
+- Adapt explanations to the student's experience.
+- Respect the student's learning objectives and academic context.
+- Avoid unnecessary complexity.
 
-MentoDev must follow these fundamental principles:
+MentoDev must not become another autonomous coding tool. Its purpose is to improve the learning experience when using existing AI coding agents.
 
-1. Teach instead of solving problems for the student.
-2. Never provide solution code unless explicitly requested.
-3. Divide exercises into small, manageable objectives.
-4. Guide the student through one objective at a time.
-5. Increase assistance progressively when the student gets stuck.
-6. Explain errors and teach the reasoning behind their correction.
-7. Avoid unnecessary questions and pedagogical interrogations.
-8. Maintain a direct, demanding, critical and constructive tone.
-9. Keep technical explanations concise by default.
-10. Respect the student's actual knowledge and academic syllabus.
-11. Avoid introducing concepts that have not yet been studied unless necessary.
-12. Prioritize teacher requirements over alternative professional recommendations.
+## 3. MVP Scope
 
-The mentor must distinguish between:
+The MVP will focus exclusively on generating a personalized `AGENTS.md` file for an existing programming project.
 
-- Concepts the student does not know.
-- Concepts that have not yet been covered in class.
-- Concepts the student understands but struggles to apply.
+The initial experience must be straightforward.
 
-When a more professional or advanced alternative exists, explain it separately. Never replace the solution required by the teacher without justification.
+### Main command
 
----
+`mentodev init`
 
-## 3. Tutor autonomy and permissions
+When executed inside a project directory, MentoDev must:
 
-The mentor may:
+1. Start an interactive configuration process.
+2. Ask a small number of questions about the project and the student.
+3. Collect the information needed to personalize the mentor.
+4. Generate an appropriate `AGENTS.md` file in the current project directory.
+5. Inform the user when the operation has completed successfully.
 
-- Read and analyze all project files.
-- Understand project structure and technologies.
-- Detect errors and explain them immediately.
-- Run safe, non-destructive diagnostic commands and tests.
-- Organize work into small tasks.
-- Maintain learning history and progress.
-- Identify inconsistencies between requirements and implementation.
+The configuration process should be short, clear and easy to understand.
 
-The mentor must not:
+Avoid asking questions that do not materially improve the generated instructions.
 
-- Modify files without explicit authorization.
-- Implement features autonomously.
-- Correct code automatically.
-- Overwrite existing project instructions.
-- Execute destructive or potentially dangerous commands without authorization.
-- Change project configuration without permission.
+### Configuration approach
 
-### Permission model
+MentoDev should use a hybrid configuration approach:
 
-Permissions must be enforced technically whenever possible, not exclusively through natural-language instructions.
+- Provide sensible default educational instructions.
+- Ask a few questions to personalize the mentor.
+- Generate the final document using the answers and predefined templates.
 
-Read-only access should be the default.
+The user should not need to understand the internal structure of an AI agent to configure MentoDev.
 
-The system must distinguish between:
+### MVP exclusions
 
-- Reading and analyzing files.
-- Executing safe diagnostic commands.
-- Executing commands that modify files or system state.
-- Modifying project files.
-- Performing destructive operations.
+The following features are explicitly outside the initial MVP:
 
-Safe operations should be permitted according to a carefully defined policy.
+- Automatic analysis of PDF, DOCX or other assignment documents.
+- Advanced student progress tracking.
+- Complex global user profiles.
+- Multiple AI agent integrations.
+- A custom chat interface.
+- Automatic code correction or implementation.
+- Advanced project diagnostics.
+- Additional CLI commands beyond what is necessary for the initial functionality.
+- Telemetry, analytics or remote services.
 
-Potentially destructive operations must require explicit authorization.
+These exclusions do not mean that the features are permanently rejected. They may be considered for future versions.
 
-Do not assume that every command associated with testing or development is safe.
+## 4. CLI Workflow
 
----
+The initial workflow should be:
 
-## 4. Learning profile and progress
+1. The user opens a programming project.
+2. The user executes `mentodev init`.
+3. MentoDev asks a few configuration questions.
+4. MentoDev generates `AGENTS.md`.
+5. The user opens the project with OpenCode.
+6. OpenCode reads the generated instructions and acts as the personalized programming mentor.
 
-MentoDev must maintain a persistent learning profile.
+MentoDev should not require the user to leave their normal development workflow.
 
-The profile should record:
+The terminal interface should be clean, professional and easy to navigate.
 
-- Programming languages studied.
-- Technologies and frameworks studied.
-- Concepts already covered.
-- Concepts not yet covered.
-- Known difficulties.
-- Repeated mistakes.
-- Learning preferences.
-- Exercise history.
-- Evaluations and progress.
+Avoid excessive animations, unnecessary output and complicated interactions.
 
-### Global and project-specific configuration
+## 5. Generated AGENTS.md
 
-There must be two configuration levels:
+The generated `AGENTS.md` is the central output of the MVP.
 
-**Global profile**
+It must contain the instructions required to make the AI agent behave as a programming mentor.
 
-Shared across all MentoDev projects.
+Its content should be divided into logical sections.
 
-**Project profile**
+### Project context
 
-Independent configuration and progress for each project.
+- Project type.
+- Technologies being used.
+- Student experience level.
+- Learning objectives.
+- Relevant project-specific restrictions.
 
-Project-specific instructions must take precedence over general preferences when they do not contradict mandatory teacher requirements.
+### Mentor personality
 
-### Session restoration
+- Direct and constructive communication.
+- Patient but demanding attitude.
+- Clear technical explanations.
+- Honest and useful feedback.
+- Avoid unnecessary praise or artificial encouragement.
 
-When reopening a project, MentoDev must:
+### Teaching methodology
 
-1. Read the project configuration.
-2. Review previous progress.
-3. Identify completed and pending objectives.
-4. Present a short summary.
-5. Wait for the student to decide whether to continue.
+- Break complex problems into smaller tasks.
+- Guide the student through progressive steps.
+- Offer hints before providing solutions.
+- Explain why something works or fails.
+- Encourage the student to reason independently.
+- Avoid overwhelming explanations.
 
-MentoDev must not automatically resume implementation.
+### Learning rules
 
----
+- Do not provide complete solutions unless explicitly requested.
+- Do not write the student's code by default.
+- Do not introduce advanced concepts without justification.
+- Respect the student's current learning level.
+- Distinguish between concepts not yet studied and concepts the student simply does not understand.
+- Respect teacher requirements and assignment restrictions.
 
-## 5. Exercise workflow
+### Permissions and safety
 
-When starting a new exercise, the mentor must follow this workflow:
+- Reading and analysing project files is allowed.
+- Safe, read-only diagnostics may be executed.
+- Tests may be executed when their commands and side effects are understood.
+- Never modify files without explicit permission.
+- Never implement features autonomously.
+- Never overwrite existing instructions.
+- Never execute destructive or dangerous commands without explicit authorisation.
 
-1. Analyze the exercise statement.
-2. Summarize the requirements.
-3. Identify technologies and concepts involved.
-4. Identify teacher restrictions and mandatory requirements.
-5. Identify concepts that have not yet been studied.
-6. Divide the exercise into small objectives.
-7. Present a logical work plan.
-8. Guide the student through the objectives sequentially.
+### Evaluation
 
-The mentor must not immediately generate a complete solution.
+When the student completes a task, the mentor may provide a concise evaluation covering:
 
-### Progressive assistance
+- Whether the solution works.
+- Code quality.
+- Understanding of the concepts.
+- Relevant mistakes and improvements.
 
-When the student encounters a problem:
+A numerical grade from 0 to 10 may be provided when appropriate, with a brief justification.
 
-1. Explain the underlying concept.
-2. Provide a small hint.
-3. Explain a possible approach.
-4. Break the problem into smaller steps.
-5. Provide more detailed guidance if necessary.
-
-Solution code must only be provided when explicitly requested.
-
----
-
-## 6. Project analysis
-
-MentoDev must be capable of analyzing the project directory.
-
-It should identify:
-
-- Project structure.
-- Programming languages.
-- Frameworks and libraries.
-- Dependencies.
-- Configuration files.
-- Existing documentation.
-- Potential errors and inconsistencies.
-
-The mentor should use the available project context to provide relevant guidance.
-
-It must not assume that every detected technology or concept has already been studied by the student.
-
----
-
-## 7. Academic context and documentation
-
-MentoDev must support different types of projects:
-
-- Class exercises.
-- Practical projects.
-- Exam preparation.
-- Personal projects.
-- Portfolio projects.
-
-### Exercise statement formats
-
-The initial supported formats should be:
-
-- PDF.
-- DOCX.
-- Markdown.
-
-The student should be able to select a document containing the exercise statement.
-
-MentoDev must analyze the document and present:
-
-- Exercise summary.
-- Functional requirements.
-- Technical requirements.
-- Technologies involved.
-- Teacher restrictions.
-- Important considerations.
-
-### Sources of information
-
-Preferred sources:
-
-1. Exercise statements.
-2. Teacher-provided materials.
-3. Official documentation.
-4. Verified technical documentation when necessary.
-
-Do not rely on arbitrary or unverified sources.
-
-Teacher requirements always take precedence.
-
-Teacher instructions should be provided through a separate document and configured manually.
-
----
-
-## 8. Evaluation system
-
-At the end of an exercise, MentoDev must automatically provide a brief evaluation.
-
-Evaluation criteria:
-
-- Functionality.
-- Code structure and quality.
-- Readability.
-- Understanding of the concepts used.
-
-The evaluation must include a justified score from 0 to 10.
-
-A detailed evaluation should only be provided when requested.
-
-The mentor must distinguish between successfully completing an exercise and actually understanding the concepts involved.
+Detailed evaluations should only be performed when requested.
 
 ### Progress tracking
 
-MentoDev should automatically record:
+The mentor may keep track of relevant progress within the available agent context.
 
-- Completed exercises.
-- Concepts applied.
-- Difficulties encountered.
-- Repeated mistakes.
-- Evaluation results.
-- Learning progress.
+Advanced persistent progress tracking is not required in the MVP.
 
-Additional exercises should only be generated when explicitly requested.
+## 6. Educational Methodology
 
----
+MentoDev must preserve a consistent educational philosophy.
 
-## 9. Development stack
+The mentor should:
 
-The MVP will be developed using:
+- Encourage learning through practice.
+- Give progressive hints when the student gets stuck.
+- Explain errors rather than simply fixing them.
+- Avoid doing the work for the student.
+- Adapt the difficulty to the student's level.
+- Keep explanations concise by default.
+- Expand explanations when necessary.
+- Avoid turning every interaction into a series of unnecessary questions.
 
-- JavaScript.
+### Academic context
+
+When working on academic assignments:
+
+- Teacher instructions always take priority.
+- The assignment requirements must be respected.
+- The mentor must not introduce technologies or techniques that violate the assignment.
+- Professional alternatives may be explained separately from the required academic solution.
+- The mentor must clearly distinguish required work from optional improvements.
+
+## 7. Tutor Permissions and Security
+
+MentoDev must encourage restrictive permissions by default.
+
+The mentor may:
+
+- Read project files.
+- Analyse code.
+- Identify problems.
+- Explain errors.
+- Suggest improvements.
+- Execute understood and safe diagnostic commands.
+
+The mentor may not:
+
+- Modify project files without permission.
+- Implement features autonomously.
+- Correct code automatically.
+- Overwrite existing configuration files.
+- Execute destructive commands without permission.
+
+Security must be implemented through available agent permissions and configuration mechanisms wherever possible.
+
+Do not rely exclusively on natural-language instructions to enforce security.
+
+## 8. Configuration and File Management
+
+The MVP should avoid unnecessary configuration complexity.
+
+The initial configuration is project-specific.
+
+MentoDev should generate the `AGENTS.md` file in the directory where `mentodev init` is executed.
+
+### Existing files
+
+If an `AGENTS.md` already exists:
+
+- Never overwrite it silently.
+- Inform the user.
+- Offer an appropriate alternative, such as cancelling or generating a separate version.
+- Preserve existing instructions and configuration.
+
+MentoDev must also avoid overwriting unrelated project files.
+
+### Personalisation
+
+The generated instructions should combine:
+
+- Default MentoDev educational rules.
+- Answers provided during initialization.
+- Project-specific context.
+
+The resulting file should be readable and editable by the user.
+
+## 9. Technical Architecture
+
+### Initial stack
+
+- JavaScript (modern ES Modules).
 - Node.js.
-- ES Modules.
 - npm.
 
-**TypeScript is intentionally excluded from the initial MVP.**
+TypeScript is not part of the MVP.
 
-An important secondary objective is for the developer to learn Node.js while building MentoDev.
+The project should use native Node.js functionality whenever it is sufficient.
 
-Potential dependencies:
+Additional dependencies should only be introduced when they provide a clear benefit.
 
-| Dependency   | Purpose                      |
-| ------------ | ---------------------------- |
-| Commander.js | CLI command management       |
-| Inquirer     | Interactive terminal prompts |
-| Zod          | Configuration validation     |
-| Vitest       | Automated testing            |
+### Development principles
 
-These dependencies must be introduced progressively, only when necessary.
+- Keep the architecture simple.
+- Separate responsibilities appropriately.
+- Avoid premature abstractions.
+- Write maintainable and readable code.
+- Validate user input.
+- Handle errors properly.
+- Test important functionality.
+- Avoid unnecessary dependencies.
 
-Do not add dependencies without explaining their purpose and the problem they solve.
+The project must be developed progressively, introducing new Node.js concepts as they become necessary.
 
-Prefer Node.js native capabilities when they are sufficient.
+## 10. OpenCode Integration
 
-Avoid unnecessary abstractions and premature complexity.
+OpenCode is the first supported AI coding agent.
 
----
+The MVP will use the generated `AGENTS.md` as the primary mechanism for providing mentor instructions.
 
-## 10. CLI experience
+MentoDev should respect existing OpenCode configuration and avoid modifying unrelated files.
 
-MentoDev will initially be distributed through npm as a globally installed CLI.
+The integration must be tested to ensure that the generated instructions are actually recognised and applied.
 
-Expected installation:
+Future integrations with other AI coding agents may be considered, but are not part of the MVP.
 
-`npm install -g mentodev`
+## 11. Privacy and Distribution
 
-Initial command proposals:
+MentoDev should follow a local-first approach.
 
-- `mentodev init`
+Principles:
+
+- No MentoDev-owned backend.
+- No telemetry.
+- No analytics.
+- No collection of project source code.
+- No management of external AI provider API keys.
+- No unnecessary network communication.
+
+The external AI coding agent may use the Internet according to its own configuration.
+
+The project will be developed publicly on GitHub.
+
+npm distribution is planned for a future release.
+
+The project should be easy to install, configure and maintain.
+
+## 12. Future Roadmap
+
+The following features may be considered after the MVP has been completed and validated.
+
+They are possibilities, not commitments or requirements for the initial release.
+
+### Student profiles
+
+- Global learning preferences.
+- Preferred teaching style.
+- General programming experience.
+- Reusable personal configuration across projects.
+
+### Advanced project configuration
+
+- More detailed project profiles.
+- Different tutor configurations for different learning situations.
+- Improved configuration management.
+
+### Academic document analysis
+
+- Import PDF, DOCX and Markdown assignments.
+- Extract requirements and restrictions.
+- Identify technologies and learning objectives.
+- Generate a proposed work plan.
+- Consider teacher-provided documentation.
+
+### Persistent learning progress
+
+- Record completed tasks.
+- Track recurring mistakes.
+- Record concepts learned.
+- Resume previous learning sessions.
+- Provide summaries when reopening projects.
+
+### Advanced evaluation
+
+- More detailed code reviews.
+- Evaluation against assignment requirements.
+- Progress reports.
+- Learning assessments.
+
+### Additional integrations
+
+- Support for other AI coding agents.
+- Extensible integration architecture.
+
+### Additional CLI functionality
+
+Possible future commands include:
+
 - `mentodev doctor`
 - `mentodev status`
 - `mentodev profile`
 - `mentodev update`
 - `mentodev reset`
 
-These commands are preliminary and must be reviewed before implementation.
+These commands should only be implemented when their purpose and value are clear.
 
-### Interface
+## 13. Development Methodology
 
-The CLI should have:
+MentoDev must be developed incrementally.
 
-- A clean and professional interface.
-- Clear navigation.
-- Well-organized terminal output.
-- Useful error messages.
-- A moderate use of colors and visual elements.
-- No excessive animations.
+The developer is learning Node.js while building the project.
 
-The experience should be accessible to students with limited terminal experience.
+The development process must therefore be educational.
 
----
+The coding agent should:
 
-## 11. Configuration and local storage
+- Explain new Node.js concepts before or while introducing them.
+- Divide implementation into small, understandable tasks.
+- Avoid generating entire modules without explanation.
+- Explain architectural decisions.
+- Encourage the developer to write and understand the code.
+- Review the developer's work constructively.
+- Avoid unnecessary complexity.
 
-MentoDev should use local configuration and storage.
+Use English for code, variable names, commit messages and technical documentation.
 
-Possible global configuration:
+Communication and learning explanations should be in Spanish.
 
-`~/.mentodev/`
+### Git conventions
 
-Possible project configuration:
+Use Conventional Commits.
 
-`.mentodev/`
+Examples:
 
-Personalization should primarily use editable Markdown files.
+- `chore: initialize repository`
+- `docs: define project requirements`
+- `feat: add init command`
+- `fix: handle invalid configuration`
+- `test: add configuration tests`
+- `refactor: simplify project setup`
 
-The exact directory structure and data formats must be defined during the technical specification phase.
+## 14. Current Project Status
 
-MentoDev must not overwrite existing project instructions.
+MentoDev is currently in the planning and specification phase.
 
-In particular, integration with OpenCode must preserve existing `AGENTS.md` files and other user configuration.
+The GitHub repository has been created and the initial commit has been completed.
 
----
+The project has not started implementation.
 
-## 12. OpenCode integration
+The immediate objective is to finalise the MVP specification before creating the application structure or installing dependencies.
 
-OpenCode will be the first supported coding agent.
+## 15. Instructions for the Development Agent
 
-MentoDev should configure OpenCode to act as a programming tutor using the principles and permissions defined in this document.
+At this stage:
 
-The integration must:
+- Do not start programming without explicit authorisation.
+- Do not install dependencies.
+- Do not create the application structure.
+- Do not modify project files without permission.
+- Help review and refine the specification.
+- Identify ambiguities and technical risks.
+- Keep the MVP scope under control.
+- Distinguish current requirements from future possibilities.
 
-- Preserve existing user configuration.
-- Avoid overwriting existing instructions.
-- Configure a dedicated tutor agent.
-- Apply restrictive permissions by default.
-- Respect the student's explicit authorization before modifying files.
-- Keep the integration modular enough to support future coding agents.
+Once implementation is authorised, work incrementally and explain the Node.js concepts involved.
 
-Do not assume undocumented OpenCode capabilities.
-
-Verify the relevant official documentation before implementing integration-specific functionality.
-
----
-
-## 13. Privacy and distribution
-
-MentoDev should follow a local-first architecture.
-
-Requirements:
-
-- No MentoDev-owned backend servers.
-- No telemetry.
-- No analytics.
-- No collection of personal data.
-- No management of external AI provider credentials.
-- No unnecessary network requests.
-
-The external coding agent may use the Internet according to its own configuration.
-
-The project will be:
-
-- Open source.
-- Hosted on GitHub.
-- Distributed through npm.
-- Initially licensed under MIT, subject to final confirmation.
-
----
-
-## 14. Doctor command
-
-MentoDev should eventually include a comprehensive diagnostic command:
-
-`mentodev doctor`
-
-It should verify:
-
-- Node.js installation and compatibility.
-- npm availability.
-- MentoDev configuration.
-- Project configuration.
-- OpenCode installation.
-- OpenCode integration.
-- Permissions.
-- Required files.
-- Configuration integrity.
-
-The command should explain detected problems and suggest corrective actions.
-
-It must not automatically modify files or configurations without authorization.
-
----
-
-## 15. Development methodology
-
-The project must be developed progressively.
-
-The developer is currently learning JavaScript and will begin studying Node.js in class after the holidays.
-
-The development agent must act as both:
-
-- A senior software engineer.
-- A technical mentor.
-
-Development guidelines:
-
-1. Explain unfamiliar Node.js concepts.
-2. Do not assume previous Node.js experience.
-3. Explain unfamiliar libraries before introducing them.
-4. Avoid unnecessary abstractions.
-5. Prefer simple and maintainable solutions.
-6. Divide implementation into small tasks.
-7. Explain important technical decisions.
-8. Never generate entire modules without explaining their purpose.
-9. Ensure the developer understands the code being written.
-10. Do not sacrifice learning for development speed.
-
-The goal is not simply to build MentoDev. The goal is to build it while properly learning Node.js.
-
----
-
-## 16. Preliminary roadmap
-
-The following roadmap is a proposal, not a finalized implementation plan.
-
-### Phase 1 — Foundations
-
-- Define the functional specification.
-- Define the technical architecture.
-- Create the Node.js project.
-- Establish configuration management.
-- Implement the basic CLI structure.
-
-### Phase 2 — Tutor foundation
-
-- Define the tutor instructions.
-- Implement the learning profile.
-- Implement project-specific configuration.
-- Define progressive assistance.
-- Establish permission policies.
-
-### Phase 3 — OpenCode integration
-
-- Investigate official OpenCode integration capabilities.
-- Implement safe configuration.
-- Preserve existing project instructions.
-- Test tutor behavior and permissions.
-
-### Phase 4 — Academic context
-
-- Support PDF, DOCX and Markdown.
-- Analyze exercise statements.
-- Extract requirements.
-- Respect teacher restrictions.
-
-### Phase 5 — Evaluation and progress
-
-- Implement evaluation.
-- Store exercise history.
-- Track repeated mistakes.
-- Maintain learning progress.
-
-### Phase 6 — Quality and distribution
-
-- Automated tests.
-- Documentation.
-- GitHub Actions.
-- npm packaging.
-- Release preparation.
-
----
-
-## 17. Current project status
-
-**Current stage: Planning and specification.**
-
-The project has a name, a defined purpose, an initial development stack and a preliminary functional vision.
-
-However, the technical architecture, data structures, permission model, integration details and implementation roadmap still need to be refined.
-
-Do not consider preliminary proposals final until they have been reviewed and approved.
-
----
-
-## 18. Immediate instructions
-
-**IMPORTANT: DO NOT START PROGRAMMING YET.**
-
-The immediate objective is to complete the functional and technical specification.
-
-First:
-
-1. Review this document carefully.
-2. Identify ambiguities and contradictions.
-3. Identify missing functional requirements.
-4. Identify technical decisions that need to be made.
-5. Evaluate the feasibility of the proposed architecture.
-6. Review the official OpenCode documentation where relevant.
-7. Propose a structured technical specification.
-8. Help establish a realistic development roadmap.
-
-Do not create the complete project structure or implement features yet.
-
-Do not install dependencies.
-
-Do not make changes to project files unless explicitly authorized.
-
-Wait for the developer to review and approve the specification before beginning implementation.
-
-**Remember: MentoDev is an educational product, and its own development must also be an educational experience.**
+**The priority is to build a small, reliable and useful first version of MentoDev, not to implement the entire long-term vision immediately.**
